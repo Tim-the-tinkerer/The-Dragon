@@ -14,7 +14,7 @@ BUNDLE_ID="com.tim.thedragon"
 export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
 
 VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' AppInfo.plist 2>/dev/null || true)"
-VERSION="${VERSION:-1.0.0}"
+VERSION="${VERSION:-1.1.0}"
 
 if [[ ! -f Assets/AppIcon.icns ]]; then
     echo "Generating app icon..."

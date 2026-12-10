@@ -12,10 +12,10 @@ The script it follows is `~/SynologyDrive/Python_Scripts/Ciphers/dragon_curve/dr
 
 ## Build
 
-Dragon Curve is the Curve section of The Dragon. Its source is `Sources/DragonCurve`.
+Dragon Curve is the Curve section of The Dragon 1.1.0. Its source is `Sources/DragonCurve`.
 
 ```bash
-cd "/Users/timbestler/The Dragon"
+cd "/Users/timbestler/Apps-fun and interesting/The Dragon"
 ./build-app.sh
 ```
 
@@ -42,16 +42,16 @@ Character mode needs UTF-8. Hex digit splits each byte into two nibbles. Byte re
 ## Command line
 
 ```bash
-DragonCurve --encrypt Hello
-DragonCurve --encrypt --key paper Hello
-DragonCurve --decrypt --key paper loeHl
-DragonCurve --encrypt --header --key paper --passes 7 Hello
-DragonCurve --encrypt-file --unit byte --key paper --passes 4 note.txt
-DragonCurve --encrypt-file --unit byte --key paper --scramble-name note.txt
-DragonCurve --decrypt-file --key paper note.dragon.txt
-DragonCurve --encrypt-folder --compression store --cross-weave --key paper Folder
-DragonCurve --decrypt-folder --key paper Folder.dragon
-DragonCurve --self-test
+TheDragon curve --encrypt Hello
+TheDragon curve --encrypt --key paper Hello
+TheDragon curve --decrypt --key paper loeHl
+TheDragon curve --encrypt --header --key paper --passes 7 Hello
+TheDragon curve --encrypt-file --unit byte --key paper --passes 4 note.txt
+TheDragon curve --encrypt-file --unit byte --key paper --scramble-name note.txt
+TheDragon curve --decrypt-file --key paper note.dragon.txt
+TheDragon curve --encrypt-folder --compression store --cross-weave --key paper Folder
+TheDragon curve --decrypt-folder --key paper Folder.dragon
+TheDragon curve --self-test
 ```
 
 Text mode does not write a header unless `--header` is set. That header is `DRAGON-CURVE-DATA/3` in character mode. File mode writes a `DRAGON-CURVE-DATA/3` header unless `--no-header` is set. The file unit defaults to byte. `--passes` is 1 through 7. Leaving it off uses the phrase's own pass count, which is 4 to 7 when a phrase is set, and 1 when it is empty.
@@ -62,4 +62,4 @@ Text mode does not write a header unless `--header` is set. That header is `DRAG
 
 ## Tests
 
-`DragonCurve --self-test` checks the published paperfolding turns, the FNV-1a and SplitMix64 vectors, the notes above, a byte, nibble, and bit sample, a scrambled file name, and a folder round trip that leaves the original in place.
+`TheDragon curve --self-test` checks the published paperfolding turns, the FNV-1a and SplitMix64 vectors, the notes above, a byte, nibble, and bit sample, a scrambled file name, and a folder round trip that leaves the original in place.

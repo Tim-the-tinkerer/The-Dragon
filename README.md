@@ -23,7 +23,7 @@ cd "/Users/timbestler/Apps-fun and interesting/The Dragon"
 ./build-app.sh
 ```
 
-`./build-app.sh --no-launch` builds, runs every self-test, signs the app, and leaves it closed. The app is `The Dragon.app`, bundle id `com.tim.thedragon`, version 1.0.0.
+`./build-app.sh --no-launch` builds, runs every self-test, signs the app, and leaves it closed. The app is `The Dragon.app`, bundle id `com.tim.thedragon`, version 1.1.0 (build 2).
 
 Source for the window is in `Sources/TheDragon`. Source for each fold is in `Sources/DragonCurve`, `Sources/Dragonscale`, `Sources/Dragonfold`, `Sources/Dragonreel`, and `Sources/Dragonscore`. Notes for each fold are in `Docs`.
 

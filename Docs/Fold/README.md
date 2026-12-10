@@ -10,10 +10,10 @@ This is a rearrangement. It is not a substitute for FileVault. See `SECURITY.md`
 
 ## Build
 
-Dragonfold is the Fold section of The Dragon. Its source is `Sources/Dragonfold`.
+Dragonfold is the Fold section of The Dragon 1.1.0. Its source is `Sources/Dragonfold`.
 
 ```bash
-cd "/Users/timbestler/The Dragon"
+cd "/Users/timbestler/Apps-fun and interesting/The Dragon"
 ./build-app.sh
 ```
 
@@ -44,10 +44,10 @@ Fold Again, in the File menu, folds the scramble a second time. Restore undoes o
 ## Command line
 
 ```bash
-Dragonfold --tone --out ~/Desktop/tone.dragon.wav
-Dragonfold --input song.wav --key paper --passes 4 --grain 1024 --out ~/Desktop/song.dragon.wav
-Dragonfold --restore --input ~/Desktop/song.dragon.wav --key paper --out ~/Desktop/song.restored.wav
-Dragonfold --self-test
+TheDragon fold --tone --out ~/Desktop/tone.dragon.wav
+TheDragon fold --input song.wav --key paper --passes 4 --grain 1024 --out ~/Desktop/song.dragon.wav
+TheDragon fold --restore --input ~/Desktop/song.dragon.wav --key paper --out ~/Desktop/song.restored.wav
+TheDragon fold --self-test
 ```
 
 `--out` replaces a file already at that path. It refuses to replace the input. `--plain` leaves the fold note out. `--unit` is `sample`, `frame`, or `grain`.
@@ -56,4 +56,4 @@ Dragonfold --self-test
 
 ## Tests
 
-`Dragonfold --self-test` checks the paperfolding turns, the text vectors above, a grain fold with a short tail, a frame fold against the curve, a WAV a player can open, a tampered note, and a command-line round trip.
+`TheDragon fold --self-test` checks the paperfolding turns, the text vectors above, a grain fold with a short tail, a frame fold against the curve, a WAV a player can open, a tampered note, and a command-line round trip.

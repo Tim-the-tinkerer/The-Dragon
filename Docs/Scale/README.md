@@ -10,10 +10,10 @@ This is a rearrangement. It is not a substitute for FileVault. See `SECURITY.md`
 
 ## Build
 
-Dragonscale is the Scale section of The Dragon. Its source is `Sources/Dragonscale`.
+Dragonscale is the Scale section of The Dragon 1.1.0. Its source is `Sources/Dragonscale`.
 
 ```bash
-cd "/Users/timbestler/The Dragon"
+cd "/Users/timbestler/Apps-fun and interesting/The Dragon"
 ./build-app.sh
 ```
 
@@ -48,12 +48,12 @@ A wrong phrase still produces a picture. It is not the original. Fold Again, in 
 ## Command line
 
 ```bash
-Dragonscale --card --out ~/Desktop/card.dragon.png
-Dragonscale --input photo.png --key paper --passes 4 --tile 16 --out ~/Desktop/photo.dragon.png
-Dragonscale --input photo.png --mate other.png --key paper --out ~/Desktop/photo.dragon.png
-Dragonscale --card --pair --out ~/Desktop/card.dragon.png
-Dragonscale --restore --input ~/Desktop/photo.dragon.png --key paper --out ~/Desktop/photo.restored.png
-Dragonscale --self-test
+TheDragon scale --card --out ~/Desktop/card.dragon.png
+TheDragon scale --input photo.png --key paper --passes 4 --tile 16 --out ~/Desktop/photo.dragon.png
+TheDragon scale --input photo.png --mate other.png --key paper --out ~/Desktop/photo.dragon.png
+TheDragon scale --card --pair --out ~/Desktop/card.dragon.png
+TheDragon scale --restore --input ~/Desktop/photo.dragon.png --key paper --out ~/Desktop/photo.restored.png
+TheDragon scale --self-test
 ```
 
 `--out` replaces a file already at that path. It refuses to replace the input, and the path has to end in `.png`. `--plain` leaves the fold note out. `--unit` is `pixel`, `tile`, `row`, or `column`. `--tile` is the square side, or how thick a ribbon is. `--spin` turns tiles with the pen. `--split` gives red, green, and blue their own curves in pixel mode. `--pair` mixes a second picture through the same dragon. `--mate` is that picture. With `--card`, the night card is the second picture when `--mate` is left out. A pair export is one PNG, twice as tall, and `--restore` writes that stack back without the note.
@@ -62,4 +62,4 @@ Dragonscale --self-test
 
 ## Tests
 
-`Dragonscale --self-test` checks the paperfolding turns, the text vectors above, a tile fold with an edge that stays put, a pixel fold against the curve, a PNG a viewer can open, a note whose pixels were changed, and a command-line round trip.
+`TheDragon scale --self-test` checks the paperfolding turns, the text vectors above, a tile fold with an edge that stays put, a pixel fold against the curve, a PNG a viewer can open, a note whose pixels were changed, and a command-line round trip.

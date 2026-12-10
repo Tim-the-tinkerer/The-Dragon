@@ -10,7 +10,7 @@ This is a rearrangement. It is not a substitute for FileVault. See `SECURITY.md`
 
 ## Build
 
-Dragonscore is the Score section of The Dragon. Its source is `Sources/Dragonscore`.
+Dragonscore is the Score section of The Dragon 1.1.0. Its source is `Sources/Dragonscore`.
 
 ```bash
 cd "/Users/timbestler/Apps-fun and interesting/The Dragon"
@@ -46,10 +46,10 @@ A wrong phrase still produces a score. It is not the original. Fold Again, in th
 ## Command line
 
 ```bash
-Dragonscore --demo --out ~/Desktop/tune.dragon.mid
-Dragonscore --input tune.mid --key paper --passes 4 --span quarter --out ~/Desktop/tune.dragon.mid
-Dragonscore --restore --input ~/Desktop/tune.dragon.mid --key paper --out ~/Desktop/tune.mid
-Dragonscore --self-test
+TheDragon score --demo --out ~/Desktop/tune.dragon.mid
+TheDragon score --input tune.mid --key paper --passes 4 --span quarter --out ~/Desktop/tune.dragon.mid
+TheDragon score --restore --input ~/Desktop/tune.dragon.mid --key paper --out ~/Desktop/tune.mid
+TheDragon score --self-test
 ```
 
 `--out` replaces a file already at that path. It refuses to replace the input. `--plain` leaves the fold note out. `--unit` is `note`, `tick`, `span`, `all`, or `split`. Note, split, and all leave channel 10 on its attacks unless you pass `--fold-kit`.
@@ -58,4 +58,4 @@ Dragonscore --self-test
 
 ## Tests
 
-`Dragonscore --self-test` checks the paperfolding turns, the text vectors above, a note fold, a tick fold, a span fold with a short tail, All, Split, channel 10 left in place, a right turn, a MIDI file a player can open, a tampered note, overlapping notes of one pitch, and a command-line round trip.
+`TheDragon score --self-test` checks the paperfolding turns, the text vectors above, a note fold, a tick fold, a span fold with a short tail, All, Split, channel 10 left in place, a right turn, a MIDI file a player can open, a tampered note, overlapping notes of one pitch, and a command-line round trip.

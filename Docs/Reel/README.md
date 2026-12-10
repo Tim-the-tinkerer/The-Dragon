@@ -12,10 +12,10 @@ This is a rearrangement. It is not a substitute for FileVault. See `SECURITY.md`
 
 ## Build
 
-Dragonreel is the Reel section of The Dragon. Its source is `Sources/Dragonreel`.
+Dragonreel is the Reel section of The Dragon 1.1.0. Its source is `Sources/Dragonreel`.
 
 ```bash
-cd "/Users/timbestler/The Dragon"
+cd "/Users/timbestler/Apps-fun and interesting/The Dragon"
 ./build-app.sh
 ```
 
@@ -44,10 +44,10 @@ A wrong phrase still produces a movie. It is not the original. Fold Again, in th
 ## Command line
 
 ```bash
-Dragonreel --reel --out ~/Desktop/reel.dragon.mp4
-Dragonreel --input clip.mp4 --key paper --passes 4 --axis both --tile 16 --run 8 --out ~/Desktop/clip.dragon.mp4
-Dragonreel --restore --input ~/Desktop/clip.dragon.mp4 --key paper --out ~/Desktop/clip.restored.mp4
-Dragonreel --self-test
+TheDragon reel --reel --out ~/Desktop/reel.dragon.mp4
+TheDragon reel --input clip.mp4 --key paper --passes 4 --axis both --tile 16 --run 8 --out ~/Desktop/clip.dragon.mp4
+TheDragon reel --restore --input ~/Desktop/clip.dragon.mp4 --key paper --out ~/Desktop/clip.restored.mp4
+TheDragon reel --self-test
 ```
 
 `--out` replaces a file already at that path. It refuses to replace the input, and the path has to end in `.mp4`. `--plain` leaves the fold note out. `--axis` is `scale`, `fold`, or `both`. `--span` is `preview` or `full`. Preview is the default. Restore reads the whole movie unless `--span preview` is set.
@@ -56,4 +56,4 @@ Dragonreel --self-test
 
 ## Tests
 
-`Dragonreel --self-test` checks the paperfolding turns, the text vectors above, the 1080p fit, a tile fold that keeps the same map on every frame, a run fold with a short tail, a one-frame run that flickers, scale and fold together, the sound moving with those same maps, a movie a player can open, a note, and a command-line round trip.
+`TheDragon reel --self-test` checks the paperfolding turns, the text vectors above, the 1080p fit, a tile fold that keeps the same map on every frame, a run fold with a short tail, a one-frame run that flickers, scale and fold together, the sound moving with those same maps, a movie a player can open, a note, and a command-line round trip.
