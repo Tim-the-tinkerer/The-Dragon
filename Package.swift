@@ -40,9 +40,18 @@ let package = Package(
                 .linkedFramework("CoreVideo"),
             ]
         ),
+        .target(
+            name: "Dragonscore",
+            path: "Sources/Dragonscore",
+            linkerSettings: [
+                .linkedFramework("AppKit"),
+                .linkedFramework("AVFoundation"),
+                .linkedFramework("AudioToolbox"),
+            ]
+        ),
         .executableTarget(
             name: "TheDragon",
-            dependencies: ["DragonCurve", "Dragonscale", "Dragonfold", "Dragonreel"],
+            dependencies: ["DragonCurve", "Dragonscale", "Dragonfold", "Dragonreel", "Dragonscore"],
             path: "Sources/TheDragon"
         ),
     ]

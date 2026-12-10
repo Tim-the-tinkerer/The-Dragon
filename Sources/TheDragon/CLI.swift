@@ -2,11 +2,12 @@ import DragonCurve
 import Dragonfold
 import Dragonreel
 import Dragonscale
+import Dragonscore
 import Foundation
 
 enum ShellCLI {
     static let usage = """
-    The Dragon — Curve, Scale, Fold, and Reel
+    The Dragon — Curve, Scale, Fold, Reel, and Score
 
     Usage:
       TheDragon
@@ -16,9 +17,10 @@ enum ShellCLI {
       TheDragon scale [Dragonscale arguments]
       TheDragon fold  [Dragonfold arguments]
       TheDragon reel  [Dragonreel arguments]
+      TheDragon score [Dragonscore arguments]
 
     The window has one section for each fold.
-    curve --help, scale --help, fold --help, and reel --help print that fold's usage.
+    curve --help, scale --help, fold --help, reel --help, and score --help print that fold's usage.
     --self-test runs every fold. --self-test curve runs one of them.
     """
 
@@ -42,6 +44,8 @@ enum ShellCLI {
             return DragonfoldHost.command(["Dragonfold"] + Array(args.dropFirst(2)))
         case "reel":
             return DragonreelHost.command(["Dragonreel"] + Array(args.dropFirst(2)))
+        case "score":
+            return DragonscoreHost.command(["Dragonscore"] + Array(args.dropFirst(2)))
         default:
             if args[1].hasPrefix("-") {
                 fputs("The Dragon: unknown option \(args[1])\n\(usage)\n", stderr)
@@ -58,10 +62,11 @@ enum ShellCLI {
             ("scale", "Dragonscale", { DragonscaleHost.selfTest() }),
             ("fold", "Dragonfold", { DragonfoldHost.selfTest() }),
             ("reel", "Dragonreel", { DragonreelHost.selfTest() }),
+            ("score", "Dragonscore", { DragonscoreHost.selfTest() }),
         ]
         let chosen = which == "all" ? all : all.filter { $0.0 == which }
         if chosen.isEmpty {
-            fputs("The Dragon: --self-test wants curve, scale, fold, reel, or nothing for all.\n", stderr)
+            fputs("The Dragon: --self-test wants curve, scale, fold, reel, score, or nothing for all.\n", stderr)
             return 2
         }
         var failed = false

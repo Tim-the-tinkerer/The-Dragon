@@ -5,6 +5,7 @@ enum Wing: String, CaseIterable, Identifiable {
     case scale
     case fold
     case reel
+    case score
 
     var id: String { rawValue }
 
@@ -14,6 +15,7 @@ enum Wing: String, CaseIterable, Identifiable {
         case .scale: return "Dragonscale"
         case .fold: return "Dragonfold"
         case .reel: return "Dragonreel"
+        case .score: return "Dragonscore"
         }
     }
 
@@ -23,6 +25,7 @@ enum Wing: String, CaseIterable, Identifiable {
         case .scale: return "Pictures"
         case .fold: return "Audio"
         case .reel: return "Movies"
+        case .score: return "MIDI"
         }
     }
 
@@ -40,6 +43,8 @@ enum Wing: String, CaseIterable, Identifiable {
             return .fold
         case "mp4", "mov", "m4v", "mpg", "mpeg", "avi":
             return .reel
+        case "mid", "midi", "kar":
+            return .score
         default:
             return .curve
         }

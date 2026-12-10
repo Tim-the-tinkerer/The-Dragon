@@ -55,6 +55,7 @@ copy_docs Curve Docs/Curve
 copy_docs Scale Docs/Scale
 copy_docs Fold Docs/Fold
 copy_docs Reel Docs/Reel
+copy_docs Score Docs/Score
 
 if [[ -f Assets/AppIcon.icns ]]; then
     cp Assets/AppIcon.icns "${APP}/Contents/Resources/"

@@ -3,6 +3,7 @@ import DragonCurve
 import Dragonfold
 import Dragonreel
 import Dragonscale
+import Dragonscore
 import SwiftUI
 
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenuItemValidation {
@@ -33,6 +34,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
         }
         if ShellState.shared.mounted.contains(.reel) {
             DragonreelHost.pause()
+        }
+        if ShellState.shared.mounted.contains(.score) {
+            DragonscoreHost.stop()
         }
     }
 
@@ -65,6 +69,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
             playItem?.title = DragonfoldHost.playMenuTitle
         case .reel:
             playItem?.title = DragonreelHost.playMenuTitle
+        case .score:
+            playItem?.title = DragonscoreHost.playMenuTitle
         case .curve, .scale:
             break
         }
@@ -79,12 +85,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
             case .scale: return !DragonscaleHost.busy
             case .fold: return !DragonfoldHost.busy
             case .reel: return !DragonreelHost.busy
+            case .score: return !DragonscoreHost.busy
             }
         case #selector(menuFold(_:)):
             switch section {
             case .scale: return DragonscaleHost.canFold
             case .fold: return DragonfoldHost.canFold
             case .reel: return DragonreelHost.canFold
+            case .score: return DragonscoreHost.canFold
             case .curve: return false
             }
         case #selector(menuRestore(_:)):
@@ -92,6 +100,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
             case .scale: return DragonscaleHost.canRestore
             case .fold: return DragonfoldHost.canRestore
             case .reel: return DragonreelHost.canRestore
+            case .score: return DragonscoreHost.canRestore
             case .curve: return false
             }
         case #selector(menuFoldAgain(_:)):
@@ -99,6 +108,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
             case .scale: return DragonscaleHost.canFoldAgain
             case .fold: return DragonfoldHost.canFoldAgain
             case .reel: return DragonreelHost.canFoldAgain
+            case .score: return DragonscoreHost.canFoldAgain
             case .curve: return false
             }
         case #selector(menuExport(_:)):
@@ -106,6 +116,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
             case .scale: return DragonscaleHost.canExportFolded
             case .fold: return DragonfoldHost.canExportFolded
             case .reel: return DragonreelHost.canExportFolded
+            case .score: return DragonscoreHost.canExportFolded
             case .curve: return false
             }
         case #selector(menuSavePlain(_:)):
@@ -113,6 +124,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
             case .scale: return DragonscaleHost.canSavePlain
             case .fold: return DragonfoldHost.canSavePlain
             case .reel: return DragonreelHost.canSavePlain
+            case .score: return DragonscoreHost.canSavePlain
             case .curve: return false
             }
         default:
@@ -141,11 +153,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
             case .reel:
                 if !event.isARepeat { DragonreelHost.togglePlay() }
                 return nil
+            case .score:
+                if !event.isARepeat { DragonscoreHost.togglePlay() }
+                return nil
             case .curve, .scale:
                 return event
             }
         }
-        guard section != .curve else { return event }
+        guard section == .scale || section == .fold || section == .reel else { return event }
         switch key {
         case "0", "a":
             if event.isARepeat { return nil }
@@ -167,7 +182,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
         case .scale: DragonscaleHost.setPasses(value)
         case .fold: DragonfoldHost.setPasses(value)
         case .reel: DragonreelHost.setPasses(value)
-        case .curve: break
+        case .curve, .score: break
         }
     }
 
@@ -208,6 +223,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
             Scale rearranges a picture.
             Fold rearranges audio.
             Reel rearranges a movie.
+            Score rearranges a MIDI file.
 
             The phrase is not stored. This is a fold, not a lock.
 
@@ -232,6 +248,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
         case .scale: return DragonscaleHost.versionLine
         case .fold: return DragonfoldHost.versionLine
         case .reel: return DragonreelHost.versionLine
+        case .score: return DragonscoreHost.versionLine
         }
     }
 
@@ -246,6 +263,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
         case .scale: DragonscaleHost.openPanel()
         case .fold: DragonfoldHost.openPanel()
         case .reel: DragonreelHost.openPanel()
+        case .score: DragonscoreHost.openPanel()
         }
     }
 
@@ -265,6 +283,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
         case .scale: DragonscaleHost.fold()
         case .fold: DragonfoldHost.fold()
         case .reel: DragonreelHost.fold()
+        case .score: DragonscoreHost.fold()
         case .curve: break
         }
     }
@@ -274,6 +293,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
         case .scale: DragonscaleHost.restore()
         case .fold: DragonfoldHost.restore()
         case .reel: DragonreelHost.restore()
+        case .score: DragonscoreHost.restore()
         case .curve: break
         }
     }
@@ -283,6 +303,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
         case .scale: DragonscaleHost.foldAgain()
         case .fold: DragonfoldHost.foldAgain()
         case .reel: DragonreelHost.foldAgain()
+        case .score: DragonscoreHost.foldAgain()
         case .curve: break
         }
     }
@@ -292,6 +313,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
         case .scale: DragonscaleHost.exportFolded()
         case .fold: DragonfoldHost.exportFolded()
         case .reel: DragonreelHost.exportFolded()
+        case .score: DragonscoreHost.exportFolded()
         case .curve: break
         }
     }
@@ -301,6 +323,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
         case .scale: DragonscaleHost.savePlain()
         case .fold: DragonfoldHost.savePlain()
         case .reel: DragonreelHost.savePlain()
+        case .score: DragonscoreHost.savePlain()
         case .curve: break
         }
     }
@@ -310,6 +333,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
         case .scale: DragonscaleHost.useCard()
         case .fold: DragonfoldHost.useTone()
         case .reel: DragonreelHost.useReel()
+        case .score: DragonscoreHost.useTune()
         case .curve: break
         }
     }
@@ -318,6 +342,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
         switch ShellState.shared.section {
         case .fold: DragonfoldHost.togglePlay()
         case .reel: DragonreelHost.togglePlay()
+        case .score: DragonscoreHost.togglePlay()
         case .curve, .scale: break
         }
     }
@@ -443,10 +468,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
             _ = keyed(fileMenu, "Export Folded Movie…", #selector(menuExport(_:)), "e")
             _ = keyed(fileMenu, "Save Plain Movie…", #selector(menuSavePlain(_:)), "s")
             _ = keyed(fileMenu, "Back to Reel", #selector(menuDemo(_:)), "k")
+        case .score:
+            _ = keyed(fileMenu, "Open MIDI…", #selector(menuOpen(_:)), "o")
+            _ = keyed(fileMenu, "Fold", #selector(menuFold(_:)), "f")
+            _ = keyed(fileMenu, "Restore", #selector(menuRestore(_:)), "d")
+            _ = keyed(fileMenu, "Fold Again", #selector(menuFoldAgain(_:)), "")
+            fileMenu.addItem(.separator())
+            _ = keyed(fileMenu, "Export Folded MIDI…", #selector(menuExport(_:)), "e")
+            _ = keyed(fileMenu, "Save Plain MIDI…", #selector(menuSavePlain(_:)), "s")
+            _ = keyed(fileMenu, "Back to Tune", #selector(menuDemo(_:)), "k")
         }
         fileMenu.addItem(.separator())
         fileMenu.addItem(withTitle: "Close", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
-        let media = ShellState.shared.section == .fold || ShellState.shared.section == .reel
+        let section = ShellState.shared.section
+        let media = section == .fold || section == .reel || section == .score
         playMenuItem?.isHidden = !media
     }
 

@@ -2,6 +2,7 @@ import DragonCurve
 import Dragonfold
 import Dragonreel
 import Dragonscale
+import Dragonscore
 import SwiftUI
 
 final class ShellState: ObservableObject {
@@ -17,6 +18,8 @@ final class ShellState: ObservableObject {
             DragonfoldHost.stop()
         case .reel:
             DragonreelHost.pause()
+        case .score:
+            DragonscoreHost.stop()
         case .curve, .scale:
             break
         }
@@ -41,6 +44,8 @@ final class ShellState: ObservableObject {
             DragonfoldHost.open(url)
         case .reel:
             DragonreelHost.open(url)
+        case .score:
+            DragonscoreHost.open(url)
         }
     }
 }

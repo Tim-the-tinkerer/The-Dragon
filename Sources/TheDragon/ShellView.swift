@@ -2,6 +2,7 @@ import DragonCurve
 import Dragonfold
 import Dragonreel
 import Dragonscale
+import Dragonscore
 import SwiftUI
 
 struct ShellView: View {
@@ -26,6 +27,9 @@ struct ShellView: View {
                 if shell.mounted.contains(.reel) {
                     placed(DragonreelSection(), wing: .reel)
                 }
+                if shell.mounted.contains(.score) {
+                    placed(DragonscoreSection(), wing: .score)
+                }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
@@ -40,7 +44,7 @@ struct ShellView: View {
                 Text("The Dragon")
                     .font(.system(size: 22, weight: .semibold, design: .serif))
                     .foregroundStyle(ShellTheme.cream)
-                Text("Four folds")
+                Text("Five folds")
                     .font(.caption)
                     .foregroundStyle(ShellTheme.muted)
             }
